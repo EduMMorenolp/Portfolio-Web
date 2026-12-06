@@ -3,7 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
+    <meta
+      name="description"
+      content="Portafolio de Eduardo M Moreno, Desarrollador Backend & Full Stack especializado en Node.js, TypeScript, Express y bases de datos SQL."
+    />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://edummorenolp.github.io/LandingPageSimple/"
+    />
+    <meta
+      property="og:title"
+      content="Eduardo M Moreno | Desarrollador Backend & Full Stack"
+    />
+    <meta
+      property="og:description"
+      content="Portafolio de Eduardo M Moreno, Desarrollador Backend & Full Stack especializado en Node.js, TypeScript, Express y bases de datos SQL."
+    />
+    <meta
+      property="og:image"
+      content="https://edummorenolp.github.io/LandingPageSimple/img/FotoReal.jpg"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Eduardo M Moreno | Desarrollador Backend & Full Stack"
+    />
+    <meta
+      name="twitter:description"
+      content="Portafolio de Eduardo M Moreno, Desarrollador Backend & Full Stack especializado en Node.js, TypeScript, Express y bases de datos SQL."
+    />
+    <meta
+      name="twitter:image"
+      content="https://edummorenolp.github.io/LandingPageSimple/img/FotoReal.jpg"
+    />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%23d8b4fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230f0720'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='url(%23g)'%3EEM%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+    />
 
     <!-- CSS -->
     <link rel="stylesheet" href="./css/global.css" />
@@ -12,14 +64,21 @@
     <link rel="stylesheet" href="./css/footer.css" />
     <link rel="stylesheet" href="./css/animations.css" />
 
-    <title></title>
+    <title>Eduardo M Moreno | Desarrollador Backend & Full Stack</title>
   </head>
 
   <body>
     <!-- Floating Navigation -->
     <header id="navbar">
       <div class="nav-content">
-        <button id="menu-toggle" class="icon-btn menu-btn" aria-label="">
+        <button
+          id="menu-toggle"
+          class="icon-btn menu-btn"
+          type="button"
+          aria-label="Menú"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -30,23 +89,30 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
+            aria-hidden="true"
           >
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
-        <a href="#" class="logo"></a>
-        <nav>
+        <a href="#inicio" class="logo">EM</a>
+        <nav id="main-nav">
           <ul>
-            <li><a href="#habilidades"></a></li>
-            <li><a href="#proyectos"></a></li>
-            <li><a href="#experiencia"></a></li>
-            <li><a href="#contacto"></a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
         <div class="nav-actions">
-          <button id="theme-toggle" class="icon-btn" aria-label="">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Cambiar tema"
+            aria-pressed="false"
+          >
             <svg
               class="nav-icon sun-icon"
               xmlns="http://www.w3.org/2000/svg"
@@ -58,6 +124,7 @@
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -80,11 +147,17 @@
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
-          <button id="lang-toggle" class="lang-btn" aria-label="">
+          <button
+            id="lang-toggle"
+            class="lang-btn"
+            type="button"
+            aria-label="Cambiar idioma"
+          >
             <span class="lang-text">ES</span>
           </button>
         </div>
@@ -96,49 +169,96 @@
       <section id="inicio" class="hero section-padding">
         <div class="container hero-grid">
           <div class="hero-text">
-            <span class="badge"></span>
-            <h1 class="fade-in-up"></h1>
-            <p class="fade-in-up delay-1"></p>
+            <span class="badge">Desarrollador Backend & Full Stack</span>
+            <h1 class="fade-in-up">
+              Construyendo APIs y<br />experiencias
+              <span class="text-gradient">escalables</span>
+            </h1>
+            <p class="fade-in-up delay-1">
+              Hola, soy <strong>Eduardo Moreno</strong>. Especializado en
+              Node.js, TypeScript y bases de datos SQL, transformo ideas en
+              productos sólidos y modernos.
+            </p>
             <div class="hero-buttons fade-in-up delay-2">
-              <a href="#proyectos" class="btn btn-primary"></a>
-              <a href="#contacto" class="btn btn-outline"></a>
+              <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+              <a href="#contacto" class="btn btn-outline">Contactar</a>
+              <a
+                href="https://docs.google.com/document/d/10aw4UGm3pm6obSIzsQfoVRb71AUN86E4pNsKGMMhpvQ/preview"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+                id="hero-cv-btn"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span class="cv-btn-text">Ver CV</span>
+              </a>
             </div>
 
             <div class="social-links fade-in-up delay-3">
               <a
                 href="https://github.com/EduMMorenolp"
                 target="_blank"
-                aria-label=""
+                rel="noopener noreferrer"
+                data-social="github"
+                aria-label="GitHub"
               >
                 <img
                   src="./img/iconos/MdiGithub.svg"
                   alt=""
+                  width="24"
+                  height="24"
                   class="social-icon"
                 />
               </a>
               <a
                 href="https://linkedin.com/in/eduardo-m-moreno-programador"
                 target="_blank"
-                aria-label=""
+                rel="noopener noreferrer"
+                data-social="linkedin"
+                aria-label="LinkedIn"
               >
                 <img
                   src="./img/iconos/MdiLinkedin.svg"
                   alt=""
+                  width="24"
+                  height="24"
                   class="social-icon"
                 />
               </a>
               <a
-                href="https://docs.google.com/document/d/10aw4UGm3pm6obSIzsQfoVRb71AUN86E4pNsKGMMhpvQ/edit?usp=sharing"
+                href="https://docs.google.com/document/d/10aw4UGm3pm6obSIzsQfoVRb71AUN86E4pNsKGMMhpvQ/preview"
                 target="_blank"
-                aria-label=""
+                rel="noopener noreferrer"
+                data-social="cv"
+                aria-label="Ver CV"
               >
                 <svg
-                  class="social-icon"
+                  class="social-icon social-icon-svg"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="currentColor"
+                  aria-hidden="true"
                 >
-                  <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h5v7h7v9H6zm2-4h8v2H8v-2zm0-3h8v2H8v-2z"/>
+                  <path
+                    d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h5v7h7v9H6zm2-4h8v2H8v-2zm0-3h8v2H8v-2z"
+                  />
                 </svg>
               </a>
             </div>
@@ -146,23 +266,34 @@
 
           <!-- Profile Images with Flip Effect -->
           <div class="image-wrapper fade-in-up">
-            <div class="profile-container">
+            <div
+              class="profile-container"
+              role="button"
+              tabindex="0"
+              aria-label="Cambiar foto de perfil"
+              aria-pressed="false"
+            >
               <div class="profile-card">
                 <div class="profile-back">
                   <img
                     src="./img/FotoReal.jpg"
-                    alt=""
+                    alt="Eduardo Moreno - Foto Real"
+                    width="320"
+                    height="320"
                     class="profile-img"
                   />
                 </div>
                 <div class="profile-front">
                   <img
-                    src="./img/EduMMorenoGhibli-2-510x510.png"
-                    alt=""
+                    src="./img/EduMMorenoGhibli-510.jpg"
+                    alt="Eduardo Moreno - Ilustración"
+                    width="320"
+                    height="320"
                     class="profile-img"
                   />
                 </div>
               </div>
+              <span class="profile-flip-hint">Click o Enter para girar</span>
             </div>
           </div>
         </div>
@@ -171,38 +302,70 @@
       <!-- Skills Section -->
       <section id="habilidades" class="section-padding">
         <div class="container">
-          <h2 class="section-title text-center"></h2>
+          <h2 class="section-title text-center">Mis Habilidades</h2>
+          <div class="skills-legend" id="skills-legend"></div>
           <div class="bento-grid"></div>
         </div>
       </section>
 
-      <!-- Experience Section -->
+      <!-- Experience & Education Section -->
       <section id="experiencia" class="section-padding">
         <div class="container">
-          <h2 class="section-title text-center"></h2>
-          <div class="experience-timeline"></div>
+          <div class="experience-header">
+            <div class="experience-title-row">
+              <h2 class="section-title" id="experience-section-title">
+                Experiencia Laboral
+              </h2>
+              <button
+                type="button"
+                id="experience-toggle"
+                class="experience-toggle-btn"
+                aria-label="Ver Educación"
+                title="Ver Educación"
+                aria-pressed="false"
+              >
+                <svg
+                  class="experience-arrow-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              id="experience-toggle-hint"
+              class="experience-toggle-hint"
+            >
+              Ver Educación
+            </button>
+          </div>
+          <div class="experience-timeline" id="experience-timeline"></div>
         </div>
       </section>
 
       <!-- Projects Section -->
       <section id="proyectos" class="section-padding">
         <div class="container">
-          <h2 class="section-title text-center"></h2>
-
-          <div class="carousel-wrapper">
-            <button id="prev-project" class="nav-arrow nav-arrow-left" aria-label="">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <div class="projects-grid" id="proyecto">
-              <!-- Projects will be injected here by JavaScript -->
-            </div>
-            <button id="next-project" class="nav-arrow nav-arrow-right" aria-label="">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
+          <h2 class="section-title text-center">Proyectos Destacados</h2>
+          <div
+            class="project-filters"
+            id="project-filters"
+            role="tablist"
+            aria-label="Filtrar proyectos"
+          ></div>
+          <div class="projects-grid" id="proyecto">
+            <!-- Projects will be injected here by JavaScript -->
           </div>
         </div>
       </section>
@@ -211,23 +374,77 @@
       <section id="contacto" class="section-padding">
         <div class="container contact-wrapper">
           <div class="contact-content">
-            <h2></h2>
-            <p></p>
+            <h2>¿Tienes un proyecto en mente?</h2>
+            <p>Hablemos sobre cómo puedo ayudarte a hacerlo realidad.</p>
             <div class="contact-methods">
-              <a
-                href="#"
-                class="contact-item email-link"
-                data-email="ZS5tLm1vcmVub2xwQGdtYWlsLmNvbQ=="
-              >
-                <img src="https://skillicons.dev/icons?i=gmail" alt="" />
-                <span class="email-text"></span>
-              </a>
+              <div class="email-row">
+                <a
+                  href="#"
+                  class="contact-item email-link"
+                  data-email="ZS5tLm1vcmVub2xwQGdtYWlsLmNvbQ=="
+                >
+                  <svg
+                    class="contact-svg-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span class="email-text">Contacta conmigo</span>
+                </a>
+                <button
+                  type="button"
+                  id="copy-email-btn"
+                  class="copy-email-btn"
+                  aria-label="Copiar correo"
+                  title="Copiar correo"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span class="copy-email-label">Copiar correo</span>
+                </button>
+              </div>
               <a
                 href="https://linktr.ee/emmorenolp"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="contact-item linktree-link"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
+                <svg
+                  class="contact-svg-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M13.511 5.853l4.005-4.117 2.325 2.381-4.201 4.005h5.909v3.305h-5.937l4.229 4.108-2.325 2.334-5.741-5.769-5.741 5.769-2.325-2.325 4.229-4.108H2.454V8.122h5.909L4.162 4.117l2.325-2.381 4.005 4.117V0h3.019v5.853zm-3.019 10.677h3.019V24h-3.019v-7.47z"
+                  />
+                </svg>
                 <span>Linktree</span>
               </a>
             </div>
@@ -255,7 +472,7 @@
                   required
                   placeholder=" "
                 />
-                <label for="name"></label>
+                <label for="name">Nombre</label>
               </div>
               <div class="input-group">
                 <input
@@ -265,7 +482,7 @@
                   required
                   placeholder=" "
                 />
-                <label for="email"></label>
+                <label for="email">Correo electrónico</label>
               </div>
               <div class="input-group">
                 <textarea
@@ -274,10 +491,10 @@
                   required
                   placeholder=" "
                 ></textarea>
-                <label for="message"></label>
+                <label for="message">Mensaje</label>
               </div>
               <button type="submit" class="btn btn-primary btn-full">
-              
+                Enviar Mensaje
               </button>
             </form>
           </div>
@@ -287,7 +504,7 @@
 
     <footer>
       <div class="container">
-        <p></p>
+        <p>© 2026 Eduardo M Moreno. Creado con pasión y código.</p>
       </div>
     </footer>
 

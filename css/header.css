@@ -10,21 +10,32 @@ header#navbar {
   display: flex;
   justify-content: center;
   padding: 0 1rem;
-  transition: all 0.3s ease;
+  transition: top 0.3s ease, padding 0.3s ease;
+}
+
+header#navbar.scrolled {
+  top: 0.85rem;
 }
 
 .nav-content {
-  background: rgba(15, 7, 32, 0.6);
+  background: var(--bg-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-subtle);
   border-radius: 50px;
   padding: 0.75rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  min-width: 650px;
+  min-width: min(650px, 100%);
+  transition: padding 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+header#navbar.scrolled .nav-content {
+  padding: 0.55rem 1.75rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
 }
 
 .logo {
@@ -80,9 +91,10 @@ header nav ul li a.active::after {
   gap: 0.5rem;
 }
 
-.icon-btn, .lang-btn {
+.icon-btn,
+.lang-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-subtle);
   cursor: pointer;
   color: var(--text-main);
   display: flex;
@@ -94,26 +106,23 @@ header nav ul li a.active::after {
   transition: all 0.3s ease;
 }
 
-.icon-btn:hover, .lang-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+.icon-btn:hover,
+.lang-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
   transform: translateY(-2px);
 }
 
 #menu-toggle {
-    display: none;
+  display: none;
 }
 
 .nav-icon {
   width: 20px;
   height: 20px;
-  stroke: var(--text-main); /* Use CSS variable for color */
+  stroke: var(--text-main);
   fill: none;
 }
-
-/* In light mode, we might need to invert back or handle colors. 
-   Global.css handles body.light-mode .nav-icon { filter: none; } 
-   Let's ensure that works. */
 
 .lang-text {
   font-weight: 700;
@@ -123,80 +132,81 @@ header nav ul li a.active::after {
 
 /* Responsive */
 @media (max-width: 768px) {
-  header#navbar {
+  header#navbar,
+  header#navbar.scrolled {
     top: 0;
-    padding: 1rem;
+    padding: 0.75rem 1rem;
   }
-  
-  .nav-content {
-    padding: 0.75rem 1.5rem;
+
+  .nav-content,
+  header#navbar.scrolled .nav-content {
+    padding: 0.7rem 1.25rem;
     width: 100%;
-    min-width: 300px;
-    justify-content: center; /* Center Logo and Actions */
-    position: relative; /* For absolute positioning of menu button */
+    min-width: 0;
+    justify-content: space-between;
+    position: relative;
   }
 
   .logo {
-    padding-right: 1rem;
+    margin-left: 2.5rem;
+    font-size: 1.25rem;
   }
 
-  /* Hamburger Menu Button */
   #menu-toggle {
     display: flex;
     position: absolute;
-    left: 1.5rem;
+    left: 1rem;
     top: 50%;
     transform: translateY(-50%);
     border: none;
   }
-  
-  /* Mobile Menu (Dropdown) */
+
   header nav {
-      display: none; /* Hidden by default */
-      position: absolute;
-      top: 100%;
-      left: 0;
-      width: 100%;
-      background: rgba(15, 7, 32, 0.98);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 1.5rem;
-      border-radius: 0 0 20px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      z-index: 999;
-      margin-top: 10px;
-      animation: slideDown 0.3s ease forwards;
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    background: var(--mobile-nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+    animation: slideDown 0.25s ease forwards;
   }
 
   header nav.active {
-      display: block;
+    display: block;
   }
-  
+
   header nav ul {
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
   }
-  
+
   header nav ul li a {
-      font-size: 1.1rem;
-      display: block;
-      width: 100%;
-      text-align: center;
-  }
-  
-  header#navbar .logo {
-      font-size: 1.2rem;
-      margin-right: 0.5rem;
+    font-size: 1.1rem;
+    display: block;
+    width: 100%;
+    text-align: center;
   }
 
   .nav-actions {
-      gap: 0.5rem;
+    gap: 0.5rem;
   }
-  
+
   @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }

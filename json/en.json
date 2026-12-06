@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "title": "Eduardo M Moreno | Backend & Full Stack Developer",
+    "description": "Portfolio of Eduardo M Moreno, Backend & Full Stack Developer specialized in Node.js, TypeScript, Express, and SQL databases."
+  },
+  "ui": {
+    "menuLabel": "Menu",
+    "themeLabel": "Change theme",
+    "langLabel": "Change language",
+    "logoText": "EM",
+    "socialGithubLabel": "GitHub",
+    "socialLinkedinLabel": "LinkedIn",
+    "socialCvLabel": "View Resume",
+    "profileRealAlt": "Eduardo Moreno - Real Photo",
+    "profileAiAlt": "Eduardo Moreno - Illustration",
+    "profileFlipHint": "Click or Enter to flip",
+    "skillsSectionTitle": "My Skills",
+    "skillLegendTitle": "Level:",
+    "tierGolden": "Core",
+    "tierSilver": "Proficient",
+    "tierBronce": "Familiar",
+    "experienceSectionTitle": "Work Experience",
+    "educationSectionTitle": "Education",
+    "switchToEducation": "View Education",
+    "switchToWork": "View Work Experience",
+    "projectsSectionTitle": "Featured Projects",
+    "filterAll": "All",
+    "filterBackend": "Backend",
+    "filterFrontend": "Frontend",
+    "statusEnDesarrollo": "In development",
+    "statusContinuaMejora": "Continuous improvement",
+    "emailInitialText": "Contact me",
+    "emailHoverText": "👉 Click to reveal email",
+    "copyEmailLabel": "Copy email",
+    "emailCopiedText": "Copied!",
+    "formSending": "Sending...",
+    "formSuccess": "✅ Message sent successfully!",
+    "formError": "❌ There was an error sending the message. Please try again."
+  },
+  "nav": {
+    "habilidades": "Skills",
+    "experiencia": "Experience",
+    "proyectos": "Projects",
+    "contacto": "Contact"
+  },
+  "hero": {
+    "badge": "Backend & Full Stack Developer",
+    "title": "Building scalable APIs &<br/>digital <span class=\"text-gradient\">experiences</span>",
+    "subtitle": "Hi, I'm <strong>Eduardo Moreno</strong>. Focused on Node.js, TypeScript, and SQL databases, I turn ideas into solid and modern products through code.",
+    "primaryBtn": "View Projects",
+    "secondaryBtn": "Contact Me",
+    "cvBtn": "View Resume"
+  },
+  "skills": {
+    "sectionTitle": "My Skills",
+    "cards": [
+      {
+        "kind": "tech",
+        "className": "backend-card",
+        "title": "Backend",
+        "items": [
+          { "label": "Node.js", "icon": "nodejs", "alt": "Node.js", "tier": "golden" },
+          { "label": "Express", "icon": "express", "alt": "Express", "tier": "golden" },
+          { "label": "TypeScript", "icon": "ts", "alt": "TypeScript", "tier": "golden" },
+          { "label": "Python", "icon": "python", "alt": "Python", "tier": "silver" },
+          { "label": "Java", "icon": "java", "alt": "Java", "tier": "silver" },
+          { "label": "Spring", "icon": "spring", "alt": "Spring", "tier": "bronce" },
+          { "label": "C#", "icon": "cs", "alt": "C#", "tier": "bronce" },
+          { "label": "MySQL", "icon": "mysql", "alt": "MySQL", "tier": "golden" },
+          { "label": "PostgreSQL", "icon": "postgres", "alt": "PostgreSQL", "tier": "silver" },
+          { "label": "MongoDB", "icon": "mongodb", "alt": "MongoDB", "tier": "bronce" },
+          { "label": "SQLite", "icon": "sqlite", "alt": "SQLite", "tier": "silver" },
+          { "label": "Prisma", "icon": "prisma", "alt": "Prisma", "tier": "golden" },
+          { "label": "Sequelize", "icon": "sequelize", "alt": "Sequelize", "tier": "silver" }
+        ]
+      },
+      {
+        "kind": "tech",
+        "className": "frontend-card",
+        "title": "Frontend",
+        "items": [
+          { "label": "React", "icon": "react", "alt": "React", "tier": "silver" },
+          { "label": "JavaScript", "icon": "js", "alt": "JavaScript", "tier": "golden" },
+          { "label": "Vite", "icon": "vite", "alt": "Vite", "tier": "golden" },
+          { "label": "Tailwind", "icon": "tailwind", "alt": "Tailwind CSS", "tier": "bronce" },
+          { "label": "HTML5", "icon": "html", "alt": "HTML5", "tier": "golden" },
+          { "label": "CSS3", "icon": "css", "alt": "CSS3", "tier": "silver" },
+          { "label": "Bootstrap", "icon": "bootstrap", "alt": "Bootstrap", "tier": "bronce" }
+        ]
+      },
+      {
+        "kind": "icons",
+        "className": "tools-card",
+        "title": "Tools",
+        "items": [
+          { "icon": "git", "alt": "Git", "label": "Git" },
+          { "icon": "github", "alt": "GitHub", "label": "GitHub" },
+          { "icon": "gitlab", "alt": "GitLab", "label": "GitLab" },
+          { "icon": "postman", "alt": "Postman", "label": "Postman" },
+          { "icon": "discord", "alt": "Discord", "label": "Discord" },
+          { "icon": "docker", "alt": "Docker", "label": "Docker" },
+          { "icon": "figma", "alt": "Figma", "label": "Figma" },
+          { "icon": "visualstudio", "alt": "Visual Studio", "label": "Visual Studio" },
+          { "icon": "vscode", "alt": "VSCode", "label": "VS Code" },
+          { "icon": "linux", "alt": "Linux", "label": "Linux" }
+        ]
+      },
+      {
+        "kind": "languages",
+        "className": "lang-card",
+        "title": "Languages",
+        "items": ["🇪🇸 Spanish (Native)", "🇺🇸 English (B2)"]
+      }
+    ]
+  },
+  "experiencia": [
+    {
+      "period": "August 2025 - October 2026",
+      "title": "Backend Developer",
+      "company": "DelSud",
+      "highlights": [
+        "Led the development and maintenance of corporate CRM systems, optimizing large-scale data handling and business workflows.",
+        "Designed and executed the full architecture of a Social Network, implementing complex interaction logic and real-time content management.",
+        "Built and optimized REST APIs using Node.js and Express.",
+        "Implemented advanced SQL queries for dynamic reporting and metrics analysis."
+      ],
+      "tech": ["Node.js", "Express", "SQL", "CRM", "REST APIs"]
+    },
+    {
+      "period": "May 2024 - June 2024",
+      "title": "Backend Developer",
+      "company": "No Country (Work Simulation)",
+      "description": "Configured backend services using Node.js and Prisma ORM under agile methodologies and realistic simulation environments. Collaborated in a multidisciplinary team implementing scalable and maintainable solutions.",
+      "tech": ["Node.js", "Prisma", "Agile", "Databases"]
+    },
+    {
+      "period": "Dec 2012 - Jun 2022",
+      "title": "Independent Professional",
+      "company": "Gastronomy Sector",
+      "description": "10 years developing leadership, team management, operational discipline, and handling critical timing.",
+      "tech": ["Leadership", "Team Management"]
+    },
+    {
+      "period": "Dec 2007 - Jun 2010",
+      "title": "Independent Professional",
+      "company": "IT Services",
+      "description": "Hardware maintenance, network administration, and comprehensive technical support.",
+      "tech": ["Systems", "Networks", "Technical Support", "Hardware"]
+    }
+  ],
+  "educacion": [
+    {
+      "period": "August 2024 - December 2026",
+      "title": "Associate Degree in Software Development",
+      "company": "IFTS N.º 29",
+      "description": "Higher technical degree focused on software engineering, systems architecture, object-oriented programming, and database design.",
+      "tech": ["Software Development", "Architecture", "Databases", "OOP"]
+    },
+    {
+      "period": "February 2024 - July 2024",
+      "title": "Node.js Web Development",
+      "company": "Codo a Codo",
+      "description": "Backend and full-stack web development focused on web services, REST APIs, and relational database persistence.",
+      "tech": ["Node.js", "Express", "JavaScript", "MySQL"]
+    },
+    {
+      "period": "September 2023 - December 2023",
+      "title": "Big Data / Data Analytics",
+      "company": "Codo a Codo",
+      "description": "Exploratory data analysis, processing, and visualization for data-driven decision making.",
+      "tech": ["Big Data", "Data Analytics", "Data Visualization"]
+    },
+    {
+      "period": "March 2023 - December 2023",
+      "title": "Web Developer",
+      "company": "Argentina Programa 4.0",
+      "description": "Frontend and backend web development fundamentals alongside SQL database modeling and querying.",
+      "tech": ["HTML", "CSS", "JavaScript", "SQL"]
+    },
+    {
+      "period": "Ongoing Training",
+      "title": "Complementary Training",
+      "company": "Udemy · Código Facilito",
+      "highlights": [
+        "Python 3 (Beginner to Advanced) — Udemy",
+        "Data Analysis & Visualization with Looker Studio — Udemy",
+        "Introduction to Machine Learning & Deep Learning — Código Facilito"
+      ],
+      "tech": ["Python 3", "Looker Studio", "Machine Learning", "Deep Learning"]
+    }
+  ],
+  "proyectos": {
+    "proyecto": [
+      {
+        "nombre": "HomeAssistan",
+        "descripcion": "Centralized platform that digitalizes and simplifies household coexistence. It allows managing tasks, finances, communication, health, and security from a single access point, offering adaptable interfaces based on each user's technical and cognitive profile. <strong>Works 100% locally</strong>, without internet or external access.",
+        "github": "https://github.com/EduMMorenolp/HomeAssistan",
+        "status": "en-desarrollo",
+        "tec": ["React", "Vite", "TypeScript", "Node.js", "Express", "PostgreSQL", "Docker", "Socket.IO"],
+        "categoria": ["frontend", "backend"],
+        "verCodigo": "View Code",
+        "verDemo": "View Demo"
+      },
+      {
+        "nombre": "PetShop",
+        "descripcion": "Online store for pet products developed by a 4-person team with defined roles. <strong>My contribution included both backend and frontend work</strong>, ensuring an integrated workflow and an optimal user experience.",
+        "github": "https://github.com/EduMMorenolp/PetShop",
+        "demo": "https://edummorenolp.github.io/PetShop/",
+        "tec": ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MySQL", "🧑‍🤝‍🧑 Collaborative"],
+        "categoria": ["frontend", "backend"],
+        "verCodigo": "View Code",
+        "verDemo": "View Demo"
+      },
+      {
+        "nombre": "Stockify",
+        "descripcion": "Project developed from scratch where I implemented secure JWT and OAuth authentication on a Node.js, Express, and Sequelize backend. <strong>I focused on backend architecture</strong>, ensuring a scalable and efficient design while collaborating via GitHub Projects.",
+        "github": "https://github.com/EduMMorenolp/Stockify",
+        "demo": "https://stock-dep-xi.vercel.app/main",
+        "tec": ["Node.js", "Express", "Sequelize", "JWT", "OAuth", "GitHub Projects", "🧑‍🤝‍🧑 Collaborative"],
+        "categoria": ["backend"],
+        "verCodigo": "View Code",
+        "verDemo": "View Demo"
+      },
+      {
+        "nombre": "Config-Skill-Agent",
+        "descripcion": "Independent collection of agent skills (SKILL.md format) and portable agents (markdown) organized by category. Self-contained project with canonical layout discovered by the <code>npx skills</code> ecosystem (Claude Code, Cursor, opencode, Qoder, Codex and 70+ more agents). Includes backend, frontend, QA/testing skills and portable agents.",
+        "github": "https://github.com/EduMMorenolp/Config-Skill-Agent",
+        "status": "continua-mejora",
+        "tec": ["Markdown", "SKILL.md", "Agent Skills", "AI Agents"],
+        "categoria": ["backend"],
+        "verCodigo": "View Code",
+        "verDemo": "View Demo"
+      },
+      {
+        "nombre": "ARGenteIA",
+        "descripcion": "Minimalist AI personal assistant that runs on your local machine and serves you from Telegram and a browser WebChat. <strong>100% local or cloud</strong>, with dynamic tools, infinite memory, expanded expert system, triple RAG, intelligent terminal, and CRON automation.",
+        "github": "https://github.com/EduMMorenolp/ARGenteIA",
+        "demo": "https://edummorenolp.github.io/ARGenteIA-Web/",
+        "status": "en-desarrollo",
+        "tec": ["Node.js", "Express", "TypeScript", "Telegram Bot", "AI", "JavaScript"],
+        "categoria": ["frontend", "backend"],
+        "verCodigo": "View Code",
+        "verDemo": "View Demo"
+      }
+    ]
+  },
+  "contacto": {
+    "heading": "Have a project in mind?",
+    "subheading": "Let's talk about how I can help you make it real.",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "messageLabel": "Message",
+    "sendButton": "Send Message",
+    "emailEncoded": "ZS5tLm1vcmVub2xwQGdtYWlsLmNvbQ==",
+    "formNext": "https://edummorenolp.github.io/LandingPageSimple/"
+  },
+  "footer": {
+    "copyright": "© {year} Eduardo M Moreno. Created with passion and code."
+  }
+}
+
