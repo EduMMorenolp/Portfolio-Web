@@ -1,0 +1,7 @@
+.playwright-cli/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.swn
+

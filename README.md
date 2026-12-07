@@ -1,58 +1,51 @@
-# Proyecto Web Personal
+# Portfolio Web Personal — Eduardo M Moreno
 
-Este es el repositorio del código fuente para mi proyecto web personal. Este proyecto es una página web estática que contiene información sobre mí, mis proyectos, y cómo contactarme.
+Portafolio web estático de **Eduardo M Moreno** (Desarrollador Backend & Full Stack), construido con HTML, CSS y JavaScript vanilla y soporte bilingüe (Español / Inglés).
 
-## Descripción
-
-Este proyecto utiliza HTML, CSS y JavaScript para crear una página web responsive y fácil de navegar. Contiene las siguientes secciones:
-
-- **Inicio**: Una breve introducción sobre mí.
-- **Habilidades**: Una breve introducción a mis habilidades.
-- **Proyectos**: Una lista de mis proyectos más recientes, con enlaces a sus repositorios en GitHub y demos en línea si están disponibles.
-- **Contacto**: Un formulario de contacto para que los visitantes puedan enviar mensajes directamente a mi correo electrónico.
-
-## Requisitos
-
-Para visualizar el proyecto localmente, solo necesitas un navegador web moderno como Google Chrome, Mozilla Firefox, o Safari.
-
-## Instalación
-
-Este proyecto no requiere instalación. Puedes acceder a la página web directamente desde el siguiente enlace:
+## Demo en línea
 
 [Ver página web](https://edummorenolp.github.io/LandingPageSimple/)
 
+## Características
+
+- **Soporte multi-idioma (ES / EN)**: Contenido unificado en `json/es.json` y `json/en.json` con persistencia en `localStorage` y detección automática inicial del navegador.
+- **Modo Oscuro / Claro**: Cambio de tema con persistencia en `localStorage` y soporte de `prefers-color-scheme`.
+- **Secciones**:
+  - **Inicio**: Presentación, acceso directo al CV y tarjeta de perfil interactiva con efecto flip.
+  - **Habilidades**: Bento grid con tecnologías Backend, Frontend, Herramientas con etiquetas, Idiomas y leyenda de niveles.
+  - **Experiencia & Educación**: Timeline interactivo con botón de flecha en el título para alternar entre **Experiencia Laboral** y **Educación**.
+  - **Proyectos**: Grid responsive con filtros por categoría (`Todos`, `Backend`, `Frontend`) y enlaces a código y demos.
+  - **Contacto**: Enlace de correo con revelado y botón de copia rápida al portapapeles, Linktree y formulario AJAX vía FormSubmit.
+- **SEO & Rendimiento**: Metadatos Open Graph / Twitter Cards, favicon SVG inline e imágenes optimizadas.
+
 ## Estructura del Proyecto
 
-### Leyenda de Iconos:
-
-- 📂 Carpeta/Directorio
-- 📄 Archivo
-- 🖼️ Imagen
-
-```bash
-/landingpagesimple
-├── 📂 css/
-│   ├── 📄 animations.css
-│   ├── 📄 darkmode.css
-│   ├── 📄 footer.css
-│   ├── 📄 global.css
-│   ├── 📄 header.css
-│   └── 📄 main.css
-├── 📂 img/
-│   ├── 📁 certificados/
-│   ├── 📁 iconos/
-│   ├── 📁 proyectos/
-│   ├── 📁 Recursos/
-│   ├── 🖼️ FotoIA.png
-│   └── 🖼️ FotoReal.jpg
-├── 📂 js/
-│   └── 📄 script.js
-├── 📂 public/
-│   └── 📁 pdfs/
-└── 📄 index.html   
-└── 📄 README.md
+```text
+Portfolio-Web/
+├── css/
+│   ├── animations.css
+│   ├── footer.css
+│   ├── global.css
+│   ├── header.css
+│   └── main.css
+├── img/
+│   ├── iconos/
+│   │   ├── MdiGithub.svg
+│   │   └── MdiLinkedin.svg
+│   ├── EduMMorenoGhibli-510.jpg
+│   └── FotoReal.jpg
+├── js/
+│   ├── form.js
+│   ├── i18n.js
+│   └── script.js
+├── json/
+│   ├── en.json
+│   └── es.json
+├── .gitignore
+├── index.html
+└── README.md
 ```
 
-## Licencia
+## Uso local
 
-Este proyecto está bajo la Licencia MIT. Consulta el archivo LICENSE para más detalles.
+Al utilizar `fetch()` para cargar los archivos JSON de idioma, abrilo mediante cualquier servidor estático local (por ejemplo `npx serve .` o Live Server).

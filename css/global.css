@@ -1,39 +1,58 @@
 /* ./css/global.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap');
 
 :root {
   /* Modern Palette - Deep Purple & Glass */
-  --primary: #6d28d9; /* Deep Purple */
-  --primary-glow: #8b5cf6; /* Lighter Purple for glows */
-  --accent: #d8b4fe; /* Lavender Accent */
-  
-  --bg-dark: #0f0720; /* Very dark purple/black */
+  --primary: #6d28d9;
+  --primary-glow: #8b5cf6;
+  --secondary: #8b5cf6;
+  --accent: #d8b4fe;
+
+  --bg-dark: #0f0720;
   --bg-card: rgba(255, 255, 255, 0.03);
-  --bg-glass: rgba(15, 7, 32, 0.7);
-  
+  --bg-glass: rgba(15, 7, 32, 0.72);
+
   --text-main: #ffffff;
   --text-muted: #9ca3af;
-  
+
+  --surface-subtle: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --input-bg: rgba(0, 0, 0, 0.25);
+  --input-bg-focus: rgba(0, 0, 0, 0.45);
+  --mobile-nav-bg: rgba(15, 7, 32, 0.96);
+  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
-  
+
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
-  
+
   --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --shadow-glow: 0 0 20px rgba(109, 40, 217, 0.3);
 }
 
 body.light-mode {
   --bg-dark: #f3f4f6;
-  --bg-card: rgba(255, 255, 255, 0.7);
-  --bg-glass: rgba(255, 255, 255, 0.8);
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-glass: rgba(255, 255, 255, 0.88);
   --text-main: #1f2937;
   --text-muted: #4b5563;
   --primary: #7c3aed;
   --primary-glow: #8b5cf6;
+  --secondary: #7c3aed;
   --accent: #6d28d9;
+
+  --surface-subtle: rgba(17, 24, 39, 0.04);
+  --surface-hover: rgba(17, 24, 39, 0.08);
+  --border-subtle: rgba(17, 24, 39, 0.1);
+  --border-strong: rgba(17, 24, 39, 0.25);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --input-bg-focus: #ffffff;
+  --mobile-nav-bg: rgba(255, 255, 255, 0.97);
+  --card-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
 }
 
 body.light-mode h1 {
@@ -43,13 +62,13 @@ body.light-mode h1 {
 }
 
 body.light-mode .proyecto {
-  border-color: rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--border-subtle);
+  background: var(--bg-card);
 }
 
 body.light-mode .nav-content {
-  background: rgba(255, 255, 255, 0.8);
-  border-color: rgba(0, 0, 0, 0.1);
+  background: var(--bg-glass);
+  border-color: var(--border-subtle);
 }
 
 body.light-mode .nav-icon {
@@ -75,13 +94,20 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--primary-glow);
+  outline-offset: 3px;
 }
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--text-main);
-  line-height: 1.1;
+  line-height: 1.15;
   font-weight: 700;
 }
 
@@ -100,7 +126,7 @@ h2 {
 
 p {
   color: var(--text-muted);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin-bottom: 1.5rem;
 }
 
@@ -127,7 +153,7 @@ img {
 }
 
 .section-padding {
-  padding: 3rem 0;
+  padding: 1rem 0;
 }
 
 .hidden {
@@ -150,4 +176,17 @@ img {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary-glow);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

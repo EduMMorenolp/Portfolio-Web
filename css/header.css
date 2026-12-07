@@ -10,21 +10,32 @@ header#navbar {
   display: flex;
   justify-content: center;
   padding: 0 1rem;
-  transition: all 0.3s ease;
+  transition: top 0.3s ease, padding 0.3s ease;
+}
+
+header#navbar.scrolled {
+  top: 0.85rem;
 }
 
 .nav-content {
-  background: rgba(15, 7, 32, 0.6);
+  background: var(--bg-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-subtle);
   border-radius: 50px;
   padding: 0.75rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  min-width: 650px;
+  min-width: min(650px, 100%);
+  transition: padding 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+header#navbar.scrolled .nav-content {
+  padding: 0.55rem 1.75rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
 }
 
 .logo {
@@ -37,21 +48,32 @@ header#navbar {
 
 header nav ul {
   display: flex;
+  align-items: center;
   gap: 2rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-header nav ul li a {
+header nav ul li a,
+.nav-dropdown-trigger {
   color: var(--text-muted);
   font-weight: 500;
   font-size: 0.95rem;
   position: relative;
   padding: 0.5rem 0;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.3s ease;
 }
 
-header nav ul li a::after {
+header nav ul li a::after,
+.nav-dropdown-trigger::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -64,13 +86,116 @@ header nav ul li a::after {
 }
 
 header nav ul li a:hover,
-header nav ul li a.active {
+header nav ul li a.active,
+.nav-dropdown-trigger:hover,
+.nav-dropdown-trigger.active,
+.nav-dropdown.open .nav-dropdown-trigger {
   color: var(--text-main);
 }
 
 header nav ul li a:hover::after,
-header nav ul li a.active::after {
+header nav ul li a.active::after,
+.nav-dropdown-trigger:hover::after,
+.nav-dropdown-trigger.active::after,
+.nav-dropdown.open .nav-dropdown-trigger::after {
   width: 100%;
+}
+
+/* Experience Dropdown */
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-chevron {
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.nav-dropdown.open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 210px;
+  padding: 0.45rem;
+  background: var(--mobile-nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 1001;
+}
+
+.nav-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+.nav-dropdown.open .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (min-width: 769px) and (hover: hover) {
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown:focus-within .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .nav-dropdown:hover .nav-chevron,
+  .nav-dropdown:focus-within .nav-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.nav-dropdown-menu li {
+  width: 100%;
+}
+
+.nav-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown-item::after {
+  display: none;
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item.active {
+  background: rgba(109, 40, 217, 0.16);
+  color: var(--text-main);
 }
 
 /* Header Actions (Buttons) */
@@ -80,9 +205,10 @@ header nav ul li a.active::after {
   gap: 0.5rem;
 }
 
-.icon-btn, .lang-btn {
+.icon-btn,
+.lang-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-subtle);
   cursor: pointer;
   color: var(--text-main);
   display: flex;
@@ -94,26 +220,23 @@ header nav ul li a.active::after {
   transition: all 0.3s ease;
 }
 
-.icon-btn:hover, .lang-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+.icon-btn:hover,
+.lang-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
   transform: translateY(-2px);
 }
 
 #menu-toggle {
-    display: none;
+  display: none;
 }
 
 .nav-icon {
   width: 20px;
   height: 20px;
-  stroke: var(--text-main); /* Use CSS variable for color */
+  stroke: var(--text-main);
   fill: none;
 }
-
-/* In light mode, we might need to invert back or handle colors. 
-   Global.css handles body.light-mode .nav-icon { filter: none; } 
-   Let's ensure that works. */
 
 .lang-text {
   font-weight: 700;
@@ -123,80 +246,118 @@ header nav ul li a.active::after {
 
 /* Responsive */
 @media (max-width: 768px) {
-  header#navbar {
+  header#navbar,
+  header#navbar.scrolled {
     top: 0;
-    padding: 1rem;
+    padding: 0.75rem 1rem;
   }
-  
-  .nav-content {
-    padding: 0.75rem 1.5rem;
+
+  .nav-content,
+  header#navbar.scrolled .nav-content {
+    padding: 0.7rem 1.25rem;
     width: 100%;
-    min-width: 300px;
-    justify-content: center; /* Center Logo and Actions */
-    position: relative; /* For absolute positioning of menu button */
+    min-width: 0;
+    justify-content: space-between;
+    position: relative;
   }
 
   .logo {
-    padding-right: 1rem;
+    margin-left: 2.5rem;
+    font-size: 1.25rem;
   }
 
-  /* Hamburger Menu Button */
   #menu-toggle {
     display: flex;
     position: absolute;
-    left: 1.5rem;
+    left: 1rem;
     top: 50%;
     transform: translateY(-50%);
     border: none;
   }
-  
-  /* Mobile Menu (Dropdown) */
+
   header nav {
-      display: none; /* Hidden by default */
-      position: absolute;
-      top: 100%;
-      left: 0;
-      width: 100%;
-      background: rgba(15, 7, 32, 0.98);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 1.5rem;
-      border-radius: 0 0 20px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      z-index: 999;
-      margin-top: 10px;
-      animation: slideDown 0.3s ease forwards;
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    background: var(--mobile-nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+    animation: slideDown 0.25s ease forwards;
   }
 
   header nav.active {
-      display: block;
+    display: block;
   }
-  
+
   header nav ul {
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
   }
-  
-  header nav ul li a {
-      font-size: 1.1rem;
-      display: block;
-      width: 100%;
-      text-align: center;
+
+  header nav ul li a,
+  .nav-dropdown-trigger {
+    font-size: 1.1rem;
+    display: inline-flex;
+    justify-content: center;
+    text-align: center;
   }
-  
-  header#navbar .logo {
-      font-size: 1.2rem;
-      margin-right: 0.5rem;
+
+  .nav-dropdown {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    transform: none;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.5rem;
+    background: var(--surface-subtle);
+    box-shadow: none;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-dropdown-menu::before {
+    display: none;
+  }
+
+  .nav-dropdown.open .nav-dropdown-menu {
+    display: flex;
+    flex-direction: column;
+    transform: none;
+  }
+
+  .nav-dropdown-item {
+    font-size: 0.98rem;
+    text-align: center;
+    padding: 0.55rem 0.85rem;
   }
 
   .nav-actions {
-      gap: 0.5rem;
+    gap: 0.5rem;
   }
-  
+
   @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
