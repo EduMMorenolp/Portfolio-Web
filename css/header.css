@@ -48,21 +48,32 @@ header#navbar.scrolled .nav-content {
 
 header nav ul {
   display: flex;
+  align-items: center;
   gap: 2rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-header nav ul li a {
+header nav ul li a,
+.nav-dropdown-trigger {
   color: var(--text-muted);
   font-weight: 500;
   font-size: 0.95rem;
   position: relative;
   padding: 0.5rem 0;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.3s ease;
 }
 
-header nav ul li a::after {
+header nav ul li a::after,
+.nav-dropdown-trigger::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -75,13 +86,116 @@ header nav ul li a::after {
 }
 
 header nav ul li a:hover,
-header nav ul li a.active {
+header nav ul li a.active,
+.nav-dropdown-trigger:hover,
+.nav-dropdown-trigger.active,
+.nav-dropdown.open .nav-dropdown-trigger {
   color: var(--text-main);
 }
 
 header nav ul li a:hover::after,
-header nav ul li a.active::after {
+header nav ul li a.active::after,
+.nav-dropdown-trigger:hover::after,
+.nav-dropdown-trigger.active::after,
+.nav-dropdown.open .nav-dropdown-trigger::after {
   width: 100%;
+}
+
+/* Experience Dropdown */
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-chevron {
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.nav-dropdown.open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 210px;
+  padding: 0.45rem;
+  background: var(--mobile-nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 1001;
+}
+
+.nav-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+.nav-dropdown.open .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (min-width: 769px) and (hover: hover) {
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown:focus-within .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .nav-dropdown:hover .nav-chevron,
+  .nav-dropdown:focus-within .nav-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.nav-dropdown-menu li {
+  width: 100%;
+}
+
+.nav-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown-item::after {
+  display: none;
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item.active {
+  background: rgba(109, 40, 217, 0.16);
+  color: var(--text-main);
 }
 
 /* Header Actions (Buttons) */
@@ -188,11 +302,48 @@ header nav ul li a.active::after {
     gap: 1.25rem;
   }
 
-  header nav ul li a {
+  header nav ul li a,
+  .nav-dropdown-trigger {
     font-size: 1.1rem;
-    display: block;
-    width: 100%;
+    display: inline-flex;
+    justify-content: center;
     text-align: center;
+  }
+
+  .nav-dropdown {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    transform: none;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.5rem;
+    background: var(--surface-subtle);
+    box-shadow: none;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-dropdown-menu::before {
+    display: none;
+  }
+
+  .nav-dropdown.open .nav-dropdown-menu {
+    display: flex;
+    flex-direction: column;
+    transform: none;
+  }
+
+  .nav-dropdown-item {
+    font-size: 0.98rem;
+    text-align: center;
+    padding: 0.55rem 0.85rem;
   }
 
   .nav-actions {

@@ -35,14 +35,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------------- Mobile Menu ---------------- */
+  /* ---------------- Mobile Menu & Experience Dropdown ---------------- */
   const menuToggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('main-nav');
+  const expDropdown = document.querySelector('.nav-dropdown');
+  const expDropdownTrigger = document.getElementById('nav-exp-trigger');
+
+  function setExpDropdownOpen(isOpen) {
+    if (!expDropdown || !expDropdownTrigger) return;
+    expDropdown.classList.toggle('open', isOpen);
+    expDropdownTrigger.setAttribute('aria-expanded', String(isOpen));
+  }
 
   function setMenuOpen(isOpen) {
     if (!nav || !menuToggle) return;
     nav.classList.toggle('active', isOpen);
     menuToggle.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) setExpDropdownOpen(false);
   }
 
   if (menuToggle && nav) {
@@ -59,13 +68,38 @@ document.addEventListener('DOMContentLoaded', () => {
       if (nav.classList.contains('active') && !nav.contains(e.target) && !menuToggle.contains(e.target)) {
         setMenuOpen(false);
       }
+      if (expDropdown?.classList.contains('open') && !expDropdown.contains(e.target)) {
+        setExpDropdownOpen(false);
+      }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('active')) {
-        setMenuOpen(false);
-        menuToggle.focus();
+      if (e.key === 'Escape') {
+        if (expDropdown?.classList.contains('open')) {
+          setExpDropdownOpen(false);
+          expDropdownTrigger?.focus();
+        } else if (nav.classList.contains('active')) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
       }
+    });
+  }
+
+  if (expDropdownTrigger && expDropdown) {
+    expDropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setExpDropdownOpen(!expDropdown.classList.contains('open'));
+    });
+
+    expDropdown.querySelectorAll('.nav-dropdown-item[data-exp-tab]').forEach((item) => {
+      item.addEventListener('click', () => {
+        if (typeof window.setExperienceTab === 'function') {
+          window.setExperienceTab(item.dataset.expTab);
+        }
+        setExpDropdownOpen(false);
+        setMenuOpen(false);
+      });
     });
   }
 
@@ -244,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------------- Navbar Scroll State & Scrollspy ---------------- */
   const navbar = document.getElementById('navbar');
   const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('header nav ul li a[href^="#"]');
+  const navLinks = document.querySelectorAll('header nav > ul > li > a[href^="#"]');
 
   function onScroll() {
     if (navbar) {
@@ -263,6 +297,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = link.getAttribute('href')?.slice(1);
       link.classList.toggle('active', Boolean(activeId && target === activeId));
     });
+
+    if (expDropdownTrigger) {
+      expDropdownTrigger.classList.toggle('active', activeId === 'experiencia');
+    }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });

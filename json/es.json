@@ -29,6 +29,8 @@
     "filterFrontend": "Frontend",
     "statusEnDesarrollo": "En desarrollo",
     "statusContinuaMejora": "Continua mejora",
+    "statusFounder": "Founder",
+    "privateRepoLabel": "Repo privado",
     "emailInitialText": "Contacta conmigo",
     "emailHoverText": "👉 Click para revelar correo",
     "copyEmailLabel": "Copiar correo",
@@ -40,6 +42,8 @@
   "nav": {
     "habilidades": "Habilidades",
     "experiencia": "Experiencia",
+    "experienciaLaboral": "Experiencia Laboral",
+    "educacion": "Educación",
     "proyectos": "Proyectos",
     "contacto": "Contacto"
   },
@@ -109,7 +113,10 @@
         "kind": "languages",
         "className": "lang-card",
         "title": "Idiomas",
-        "items": ["🇪🇸 Español (Nativo)", "🇺🇸 Inglés (B2)"]
+        "items": [
+          { "code": "ES", "name": "Español", "level": "Nativo" },
+          { "code": "EN", "name": "Inglés", "level": "B2" }
+        ]
       }
     ]
   },
@@ -192,6 +199,16 @@
   "proyectos": {
     "proyecto": [
       {
+        "nombre": "GrupoClouds",
+        "descripcion": "<strong>Founder.</strong> Ecosistema de software comercial orientado a PyMEs y comercios de La Plata. Incluye soluciones de fidelización gamificada en mostrador (<strong>TuChance</strong>), sitios web de alta velocidad y automatización comercial por WhatsApp.",
+        "demo": "https://grupoclouds.vercel.app/",
+        "privateRepo": true,
+        "status": "founder",
+        "tec": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+        "categoria": ["frontend", "backend"],
+        "verDemo": "Ver Web"
+      },
+      {
         "nombre": "HomeAssistan",
         "descripcion": "Plataforma centralizada que digitaliza y simplifica la convivencia. Permite gestionar tareas, finanzas, comunicación, salud y seguridad de un hogar desde un único punto de acceso, ofreciendo interfaces adaptables según el perfil técnico y cognitivo de cada usuario. <strong>Funciona 100% local</strong>, sin necesidad de internet ni acceso externo.",
         "github": "https://github.com/EduMMorenolp/HomeAssistan",
@@ -232,12 +249,11 @@
         "verDemo": "Ver Demo"
       },
       {
-        "nombre": "ARGenteIA",
-        "descripcion": "Asistente personal de IA minimalista que corre en tu máquina local y te atiende desde Telegram y una WebChat en el navegador. <strong>100% local o cloud</strong>, con herramientas dinámicas, memoria infinita, sistema de expertos expandido, triple RAG, terminal inteligente y automatización CRON.",
-        "github": "https://github.com/EduMMorenolp/ARGenteIA",
-        "demo": "https://edummorenolp.github.io/ARGenteIA-Web/",
+        "nombre": "llama-engine-agent",
+        "descripcion": "Asistente personal proactivo <strong>100% local</strong> conectado al motor de inferencia <code>llama-engine</code> (llama.cpp + CUDA). Orquesta memoria, agenda, hábitos y 31 tools agénticas mediante API REST/WebSocket, flujos en n8n, transcripción de voz con Faster-Whisper, persistencia en PostgreSQL 16 y canales en Telegram y Web UI.",
+        "github": "https://github.com/EduMMorenolp/llama-engine-agent",
         "status": "en-desarrollo",
-        "tec": ["Node.js", "Express", "TypeScript", "Telegram Bot", "IA", "JavaScript"],
+        "tec": ["TypeScript", "Express", "React", "PostgreSQL", "Docker", "n8n", "llama.cpp", "Whisper"],
         "categoria": ["frontend", "backend"],
         "verCodigo": "Ver Código",
         "verDemo": "Ver Demo"
