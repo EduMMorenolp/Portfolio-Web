@@ -7,11 +7,11 @@ main {
 
 /* Hero Section */
 .hero {
-  min-height: 100vh;
+  min-height: 85vh;
   display: flex;
   align-items: center;
   position: relative;
-  padding-top: 8rem;
+  padding-top: 6rem;
 }
 
 .hero-grid {

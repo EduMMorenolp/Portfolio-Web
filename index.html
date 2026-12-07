@@ -100,7 +100,53 @@
         <nav id="main-nav">
           <ul>
             <li><a href="#habilidades">Habilidades</a></li>
-            <li><a href="#experiencia">Experiencia</a></li>
+            <li class="nav-dropdown">
+              <button
+                type="button"
+                class="nav-dropdown-trigger"
+                id="nav-exp-trigger"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="nav-exp-menu"
+              >
+                <span class="nav-exp-label">Experiencia</span>
+                <svg
+                  class="nav-chevron"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="nav-dropdown-menu" id="nav-exp-menu" role="menu">
+                <li role="none">
+                  <a
+                    href="#experiencia"
+                    role="menuitem"
+                    data-exp-tab="work"
+                    class="nav-dropdown-item active"
+                    >Experiencia Laboral</a
+                  >
+                </li>
+                <li role="none">
+                  <a
+                    href="#experiencia"
+                    role="menuitem"
+                    data-exp-tab="education"
+                    class="nav-dropdown-item"
+                    >Educación</a
+                  >
+                </li>
+              </ul>
+            </li>
             <li><a href="#proyectos">Proyectos</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
@@ -241,14 +287,6 @@
                   height="24"
                   class="social-icon"
                 />
-              </a>
-              <a
-                href="https://docs.google.com/document/d/10aw4UGm3pm6obSIzsQfoVRb71AUN86E4pNsKGMMhpvQ/preview"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-social="cv"
-                aria-label="Ver CV"
-              >
               </a>
             </div>
           </div>
