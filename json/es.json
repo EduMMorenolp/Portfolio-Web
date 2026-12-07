@@ -49,7 +49,7 @@
   },
   "hero": {
     "badge": "Desarrollador Backend & Full Stack",
-    "title": "Construyendo APIs y<br/>experiencias <span class=\"text-gradient\">escalables</span>",
+    "title": "Construyendo APIs y experiencias <span class=\"text-gradient\">escalables</span>",
     "subtitle": "Hola, soy <strong>Eduardo Moreno</strong>. Especializado en Node.js, TypeScript y bases de datos SQL, transformo ideas en productos sólidos y modernos.",
     "primaryBtn": "Ver Proyectos",
     "secondaryBtn": "Contactar",
@@ -224,7 +224,7 @@
         "github": "https://github.com/EduMMorenolp/PetShop",
         "demo": "https://edummorenolp.github.io/PetShop/",
         "tec": ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MySQL", "🧑‍🤝‍🧑 Colaborativo"],
-        "categoria": ["frontend", "backend"],
+        "categoria": ["backend"],
         "verCodigo": "Ver Código",
         "verDemo": "Ver Demo"
       },
